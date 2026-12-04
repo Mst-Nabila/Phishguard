@@ -42,7 +42,7 @@ export default function UrlForm({ initialValue = '' }) {
           }}
         />
         <button type="submit" className="btn btn-primary url-form-btn">
-          <ScanSearch size={18} /> Scan Now
+          <ScanSearch size={18} /> Scan a URL
         </button>
       </div>
       {error && (
