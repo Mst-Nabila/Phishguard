@@ -5,7 +5,7 @@ import './About.css'
 import './Contact.css'
 
 // Replace with your real email address.
-const CONTACT_EMAIL = 'tomar@gmail.com'
+const CONTACT_EMAIL = 'mstnabilabd@gmail.com'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
