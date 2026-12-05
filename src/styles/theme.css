@@ -1,0 +1,201 @@
+/* Pastel overrides for component styles that had dark-theme colours.
+   The "body" prefix makes these win over lazily loaded page CSS. */
+
+/* Navbar and logo */
+body .navbar {
+  background: rgba(251, 248, 241, 0.88);
+  border-bottom: 1px solid var(--border);
+}
+
+body .nav-link:hover {
+  background: rgba(163, 202, 219, 0.3);
+}
+
+body .nav-link.active {
+  color: var(--text);
+  background: rgba(163, 202, 219, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(74, 124, 148, 0.4);
+}
+
+body .navbar-toggle {
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  body .navbar-links {
+    background: rgba(251, 248, 241, 0.98);
+  }
+}
+
+body .logo-mark {
+  color: #23303b;
+  background: var(--grad-main);
+  box-shadow: 0 4px 14px rgba(143, 191, 214, 0.6);
+}
+
+/* Footer */
+body .footer {
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid var(--border);
+}
+
+/* URL form */
+body .url-form-row {
+  background: #fff;
+}
+
+body .url-form-row:focus-within {
+  box-shadow: 0 0 0 3px rgba(163, 202, 219, 0.6), var(--shadow-glow);
+}
+
+body .url-form-input::placeholder {
+  color: #6f7a86;
+}
+
+/* Icon boxes and step numbers */
+body .icon-box.tone-blue {
+  color: #3b6f89;
+  background: rgba(163, 202, 219, 0.45);
+  border: 1px solid rgba(74, 124, 148, 0.35);
+}
+
+body .icon-box.tone-red {
+  color: #b03a55;
+  background: rgba(244, 198, 208, 0.6);
+  border: 1px solid rgba(190, 59, 87, 0.35);
+}
+
+body .step-number,
+body .about-num {
+  color: #23303b;
+  background: var(--grad-main);
+  box-shadow: 0 3px 10px rgba(143, 191, 214, 0.6);
+}
+
+body .step-icon {
+  color: #3b6f89;
+}
+
+body .about-icon {
+  color: #3b6f89;
+  background: rgba(163, 202, 219, 0.45);
+  border-color: rgba(74, 124, 148, 0.35);
+}
+
+body .about-icon.danger {
+  color: #b03a55;
+  background: rgba(244, 198, 208, 0.6);
+  border-color: rgba(190, 59, 87, 0.35);
+}
+
+/* Warning notices */
+body .notice,
+body .result-notice,
+body .about-notice {
+  color: #5f4310;
+  background: rgba(247, 222, 160, 0.5);
+  border-color: rgba(161, 98, 7, 0.4);
+}
+
+/* Result page */
+body .gauge-track {
+  stroke: rgba(43, 52, 64, 0.1);
+}
+
+body .url-box {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+body .basis {
+  background: rgba(163, 202, 219, 0.3);
+  border-color: rgba(74, 124, 148, 0.35);
+}
+
+body .basis svg {
+  color: #3b6f89;
+}
+
+body .chip {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+body .chip.tone-safe {
+  color: #1f6b43;
+  background: rgba(217, 228, 193, 0.8);
+  border-color: rgba(47, 125, 82, 0.45);
+}
+
+body .chip.tone-danger {
+  color: #8a2a40;
+  background: rgba(244, 198, 208, 0.6);
+  border-color: rgba(190, 59, 87, 0.45);
+}
+
+/* Scanner */
+body .scan-spinner::before {
+  border-color: rgba(74, 124, 148, 0.2);
+  border-top-color: var(--electric);
+}
+
+body .scan-error {
+  background: rgba(244, 198, 208, 0.4);
+  border-color: rgba(190, 59, 87, 0.4);
+}
+
+body .scan-error p {
+  color: #7a2638;
+}
+
+/* History and Dashboard */
+body .history-search {
+  background: #fff;
+}
+
+body .filter-btn {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+body .filter-btn.active {
+  color: var(--text);
+  background: rgba(163, 202, 219, 0.6);
+  border-color: var(--electric);
+}
+
+body .btn-danger {
+  color: #fff;
+  background: #be3b57;
+}
+
+body .dist-track {
+  background: rgba(43, 52, 64, 0.08);
+}
+
+body .recent-item {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* Contact */
+body .contact-success {
+  color: #1f6b43;
+  background: rgba(217, 228, 193, 0.7);
+  border-color: rgba(47, 125, 82, 0.45);
+}
+
+/* API status badge */
+body .api-status.is-online {
+  color: #1f6b43;
+  background: rgba(217, 228, 193, 0.65);
+  border-color: rgba(47, 125, 82, 0.45);
+}
+
+body .api-status.is-offline {
+  color: #8a2a40;
+  background: rgba(244, 198, 208, 0.5);
+  border-color: rgba(190, 59, 87, 0.45);
+}
+
+body .api-status-btn {
+  color: #8a2a40;
+  border-color: rgba(190, 59, 87, 0.45);
+}
