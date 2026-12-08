@@ -3,6 +3,7 @@ import rateLimit from 'express-rate-limit'
 import { parseUrl } from '../utils/urlParser.js'
 import { analyzeUrl } from '../services/analyzer.js'
 import { checkUrlhaus } from '../services/urlhaus.js'
+import { checkVirusTotal } from '../services/virustotal.js'
 
 const router = Router()
 
@@ -34,9 +35,12 @@ router.post('/', scanLimiter, async (req, res, next) => {
     if (parsed.error) {
       return res.status(400).json({ error: 'INVALID_URL', message: parsed.error })
     }
-
-        // Ask URLhaus (real check). The other two providers are not built yet.
-    const urlhaus = await checkUrlhaus(parsed.href)
+    // Ask the threat intelligence providers at the same time (real checks).
+    // Google Safe Browsing is not built yet.
+    const [urlhaus, virusTotal] = await Promise.all([
+      checkUrlhaus(parsed.href),
+      checkVirusTotal(parsed.href),
+    ])
 
     const result = await analyzeUrl(parsed, [
       {
@@ -46,12 +50,7 @@ router.post('/', scanLimiter, async (req, res, next) => {
         detail: 'No API key configured.',
       },
       urlhaus,
-      {
-        id: 'virusTotal',
-        name: 'VirusTotal',
-        status: 'not_configured',
-        detail: 'No API key configured.',
-      },
+      virusTotal,
     ])
     return res.json(result)
   } catch (error) {
