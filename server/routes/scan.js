@@ -2,6 +2,7 @@ import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 import { parseUrl } from '../utils/urlParser.js'
 import { analyzeUrl } from '../services/analyzer.js'
+import { checkUrlhaus } from '../services/urlhaus.js'
 
 const router = Router()
 
@@ -34,7 +35,24 @@ router.post('/', scanLimiter, async (req, res, next) => {
       return res.status(400).json({ error: 'INVALID_URL', message: parsed.error })
     }
 
-    const result = await analyzeUrl(parsed)
+        // Ask URLhaus (real check). The other two providers are not built yet.
+    const urlhaus = await checkUrlhaus(parsed.href)
+
+    const result = await analyzeUrl(parsed, [
+      {
+        id: 'googleSafeBrowsing',
+        name: 'Google Safe Browsing',
+        status: 'not_configured',
+        detail: 'No API key configured.',
+      },
+      urlhaus,
+      {
+        id: 'virusTotal',
+        name: 'VirusTotal',
+        status: 'not_configured',
+        detail: 'No API key configured.',
+      },
+    ])
     return res.json(result)
   } catch (error) {
     return next(error)
