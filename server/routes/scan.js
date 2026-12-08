@@ -4,6 +4,7 @@ import { parseUrl } from '../utils/urlParser.js'
 import { analyzeUrl } from '../services/analyzer.js'
 import { checkUrlhaus } from '../services/urlhaus.js'
 import { checkVirusTotal } from '../services/virustotal.js'
+import { checkSafeBrowsing } from '../services/safebrowsing.js'
 
 const router = Router()
 
@@ -35,23 +36,14 @@ router.post('/', scanLimiter, async (req, res, next) => {
     if (parsed.error) {
       return res.status(400).json({ error: 'INVALID_URL', message: parsed.error })
     }
-    // Ask the threat intelligence providers at the same time (real checks).
-    // Google Safe Browsing is not built yet.
-    const [urlhaus, virusTotal] = await Promise.all([
+       // Ask all three threat intelligence providers at the same time.
+    const [safeBrowsing, urlhaus, virusTotal] = await Promise.all([
+      checkSafeBrowsing(parsed.href),
       checkUrlhaus(parsed.href),
       checkVirusTotal(parsed.href),
     ])
 
-    const result = await analyzeUrl(parsed, [
-      {
-        id: 'googleSafeBrowsing',
-        name: 'Google Safe Browsing',
-        status: 'not_configured',
-        detail: 'No API key configured.',
-      },
-      urlhaus,
-      virusTotal,
-    ])
+    const result = await analyzeUrl(parsed, [safeBrowsing, urlhaus, virusTotal])
     return res.json(result)
   } catch (error) {
     return next(error)
