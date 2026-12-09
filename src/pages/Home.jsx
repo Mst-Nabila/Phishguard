@@ -12,15 +12,51 @@ import {
   Database,
   ListChecks,
   Activity,
-  Eye,
   ArrowRight,
+  ArrowDown,
   Layers,
   Search,
-  FileText,
+  Gauge,
+  History as HistoryIcon,
 } from 'lucide-react'
 import UrlForm from '../components/UrlForm'
+import ApiStatus from '../components/ApiStatus'
 import { loadHistory, summarizeHistory } from '../utils/history'
 import './Home.css'
+import './HomeHero.css'
+
+const features = [
+  {
+    icon: Link2,
+    title: 'URL Analysis',
+    text: 'Breaks a link into protocol, domain, subdomains, path and length to inspect its structure.',
+  },
+  {
+    icon: ShieldAlert,
+    title: 'Phishing Detection',
+    text: 'Flags patterns common in phishing, such as look-alike brand names, IP hosts and stacked subdomains.',
+  },
+  {
+    icon: Gauge,
+    title: 'Risk Scoring',
+    text: 'Every scan gets a 0 to 100 score in three bands: Low Risk, Suspicious and High Risk.',
+  },
+  {
+    icon: Database,
+    title: 'Threat Intelligence',
+    text: 'Can check URLs against Google Safe Browsing, URLhaus and VirusTotal when the server has them configured. Unchecked providers are labelled.',
+  },
+  {
+    icon: HistoryIcon,
+    title: 'Scan History',
+    text: 'Scans are saved in your own browser so you can review earlier results.',
+  },
+  {
+    icon: ListChecks,
+    title: 'Security Recommendations',
+    text: 'Each result ends with clear next steps based on how risky the link looks.',
+  },
+]
 
 const threats = [
   {
@@ -40,42 +76,9 @@ const threats = [
   },
 ]
 
-const features = [
-  {
-    icon: ListChecks,
-    title: 'Transparent heuristics',
-    text: 'Every indicator found in a URL is listed with a plain-language explanation and its score impact.',
-  },
-  {
-    icon: Database,
-    title: 'Threat intelligence',
-    text: 'When configured, URLs are checked against Google Safe Browsing, URLhaus and VirusTotal.',
-  },
-  {
-    icon: Eye,
-    title: 'No link opening',
-    text: 'The server never visits the submitted address. Analysis uses the URL text and trusted services only.',
-  },
-  {
-    icon: Activity,
-    title: 'Risk score 0 to 100',
-    text: 'A clear score with three bands: Low Risk, Suspicious and High Risk.',
-  },
-  {
-    icon: Layers,
-    title: 'Honest results',
-    text: 'Checks that are unavailable are labelled as such. An unchecked URL is never called verified safe.',
-  },
-  {
-    icon: FileText,
-    title: 'Local scan history',
-    text: 'Past scans are saved in your own browser, with search, filters and a clear-history option.',
-  },
-]
-
 const steps = [
   { icon: Link2, title: 'Paste a URL', text: 'Copy a suspicious link and paste it into the scanner. Do not click it.' },
-  { icon: Search, title: 'We analyse it', text: 'The engine inspects the structure of the address and queries threat intelligence.' },
+  { icon: Search, title: 'We analyse it', text: 'The engine inspects the structure of the address and queries threat intelligence when available.' },
   { icon: Activity, title: 'Get a risk score', text: 'You receive a 0 to 100 score with every indicator explained.' },
   { icon: ShieldCheck, title: 'Decide safely', text: 'Follow the recommended action and verify through the official website.' },
 ]
@@ -86,8 +89,12 @@ const checks = [
   { icon: Layers, text: 'Excessive or misleading subdomains' },
   { icon: Link2, text: 'URL length and unusual character patterns' },
   { icon: KeyRound, text: 'Sensitive keywords such as login or verify' },
-  { icon: Database, text: 'Known malicious URLs from threat feeds' },
+  { icon: Database, text: 'Known malicious URLs from threat feeds, when configured' },
 ]
+
+function scrollToFeatures() {
+  document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 export default function Home() {
   const stats = useMemo(() => summarizeHistory(loadHistory()), [])
@@ -102,25 +109,63 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero">
-        <div className="container hero-inner">
-          <span className="eyebrow">
-            <ShieldCheck size={14} style={{ display: 'inline', verticalAlign: '-2px' }} /> Phishing
-            detection
-          </span>
-          <h1 className="hero-title">
-            Protect Your <span className="gradient-text">Digital World.</span>
-          </h1>
-          <p className="hero-sub">
-            Paste a link and PhishGuard checks it for phishing indicators and known threats before
-            you click.
-          </p>
-          <UrlForm />
+      <section className="hero2">
+        <div className="container hero2-grid">
+          <div className="hero2-copy">
+            <span className="eyebrow">
+              <ShieldCheck size={14} style={{ display: 'inline', verticalAlign: '-2px' }} />{' '}
+              Phishing URL analysis
+            </span>
+            <h1 className="hero2-title">
+              Stay One Step Ahead of <span className="gradient-text">Phishing Threats.</span>
+            </h1>
+            <p className="hero2-sub">
+              Analyze suspicious URLs, identify potential phishing threats, and make safer
+              decisions before clicking.
+            </p>
+
+            <UrlForm />
+
+            <div className="hero2-actions">
+              <button type="button" className="btn btn-ghost" onClick={scrollToFeatures}>
+                Explore Features <ArrowDown size={16} />
+              </button>
+            </div>
+
+            <div className="hero2-status">
+              <ApiStatus />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="section" id="features">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Features</span>
+            <h2>Everything you need to check a link</h2>
+            <p className="muted">
+              Clear detection with explanations you can understand, and no false promises.
+            </p>
+          </div>
+          <div className="grid-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="glass hoverable card feature-card">
+                <span className="icon-box tone-blue">
+                  <Icon size={22} />
+                </span>
+                <h3>{title}</h3>
+                <p className="muted">{text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* What is phishing */}
-      <section className="section">
+      <section className="section section-tight">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">The threat</span>
@@ -141,6 +186,26 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="section section-tight">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">How it works</span>
+            <h2>Four simple steps</h2>
+          </div>
+          <ol className="steps">
+            {steps.map(({ icon: Icon, title, text }, index) => (
+              <li key={title} className="glass step">
+                <span className="step-number">{index + 1}</span>
+                <Icon size={24} className="step-icon" />
+                <h3>{title}</h3>
+                <p className="muted">{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -169,50 +234,6 @@ export default function Home() {
               appear here.
             </p>
           )}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Features</span>
-            <h2>Built to be clear and honest</h2>
-            <p className="muted">
-              Useful detection with explanations you can understand, and no false promises.
-            </p>
-          </div>
-          <div className="grid-3">
-            {features.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="glass hoverable card">
-                <span className="icon-box tone-blue">
-                  <Icon size={22} />
-                </span>
-                <h3>{title}</h3>
-                <p className="muted">{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="section section-tight">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">How it works</span>
-            <h2>Four simple steps</h2>
-          </div>
-          <ol className="steps">
-            {steps.map(({ icon: Icon, title, text }, index) => (
-              <li key={title} className="glass step">
-                <span className="step-number">{index + 1}</span>
-                <Icon size={24} className="step-icon" />
-                <h3>{title}</h3>
-                <p className="muted">{text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -253,7 +274,7 @@ export default function Home() {
         <div className="container">
           <div className="glass cta">
             <h2>Got a link you are unsure about?</h2>
-            <p className="muted">Scan it first. It only takes a moment and costs nothing.</p>
+            <p className="muted">Scan it first. It only takes a moment.</p>
             <Link to="/scanner" className="btn btn-primary">
               <ScanSearch size={18} /> Open the scanner <ArrowRight size={18} />
             </Link>

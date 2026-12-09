@@ -1,13 +1,16 @@
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import Scanner from './pages/Scanner'
-import Result from './pages/Result'
-import Dashboard from './pages/Dashboard'
-import History from './pages/History'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import NotFound from './pages/NotFound'
+
+// Other pages load only when visited
+const Scanner = lazy(() => import('./pages/Scanner'))
+const Result = lazy(() => import('./pages/Result'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const History = lazy(() => import('./pages/History'))
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
   return (

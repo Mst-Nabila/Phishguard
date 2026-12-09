@@ -1,0 +1,144 @@
+.history-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  gap: 8px;
+  padding: 0 12px;
+  background: rgba(8, 14, 28, 0.85);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.history-search:focus-within {
+  border-color: var(--electric);
+}
+
+.history-search svg {
+  color: var(--muted);
+}
+
+.history-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+}
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 9px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.filter-btn.active {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: var(--electric);
+  color: #fff;
+}
+
+.btn-danger {
+  color: #fff;
+  background: #dc2626;
+}
+
+.history-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.history-count {
+  margin: 16px 0 12px;
+  font-size: 0.9rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  --level: var(--safe);
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--level);
+}
+
+.history-item.level-suspicious { --level: var(--warn); }
+.history-item.level-high { --level: var(--danger); }
+
+.history-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.history-url {
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.history-date {
+  font-size: 0.8rem;
+}
+
+.history-score {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--level);
+}
+
+.history-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--level);
+  border: 1px solid var(--level);
+  white-space: nowrap;
+}
+
+.history-view {
+  padding: 8px 14px;
+}
+
+@media (max-width: 720px) {
+  .history-item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .history-main {
+    grid-column: 1 / -1;
+  }
+}
